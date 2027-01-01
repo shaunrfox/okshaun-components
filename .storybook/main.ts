@@ -31,7 +31,8 @@ const config: StorybookConfig = {
     }
 
     return mergeConfig(config, {
-      base: process.env.STORYBOOK_BASE_PATH ?? '/',
+      // Keep preview assets relative to iframe.html on GitHub Pages.
+      base: process.env.STORYBOOK_BASE_PATH ?? './',
       optimizeDeps: {
         exclude: ['@pandacss/dev'],
       },
