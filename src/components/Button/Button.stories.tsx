@@ -5,6 +5,7 @@ import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { Avatar } from '../Avatar';
 import { Badge } from '../Badge';
 import { Divider } from '../Divider';
+import { Icon } from '../Icon';
 import { IconButton } from '../IconButton';
 import { Spinner } from '../Spinner';
 import { Text } from '../Text';
@@ -258,6 +259,58 @@ export const WithIconAfter: Story = {
   args: {
     iconAfter: 'arrow-right',
     children: 'Next',
+  },
+};
+
+export const FixedSurfaceInDarkMode: Story = {
+  render: () => (
+    <div data-color-mode="dark">
+      <HStack
+        bg="yellow.30"
+        p="24"
+        gap="12"
+        css={{
+          '--oks-colors-bg-neutral-boldest': 'var(--oks-colors-neutral-100)',
+          '--oks-colors-bg-neutral-bold-hovered':
+            'var(--oks-colors-neutral-90)',
+          '--oks-colors-bg-neutral-bold-pressed':
+            'var(--oks-colors-neutral-100)',
+          '--oks-colors-text-inverse': 'var(--oks-colors-neutral-0)',
+          '--oks-colors-icon-decorative-inverse':
+            'var(--oks-colors-neutral-30)',
+        }}
+      >
+        <Button variant="primary" size="lg" iconAfter="arrow-right">
+          Continue
+        </Button>
+        <Button
+          variant="primary"
+          size="lg"
+          before={<Icon name="plus" aria-hidden />}
+        >
+          Add
+        </Button>
+        <IconButton
+          variant="primary"
+          size="lg"
+          iconName="edit"
+          altText="Edit"
+        />
+      </HStack>
+    </div>
+  ),
+  parameters: { controls: { disable: true } },
+  play: async ({ canvasElement }) => {
+    const buttons = within(canvasElement).getAllByRole('button');
+    for (const button of buttons) {
+      const icon = button.querySelector('svg');
+      if (!icon?.parentElement) throw new Error('Missing button icon');
+      await expect(getComputedStyle(icon).fill).toBe('rgb(221, 222, 225)');
+      await expect(getComputedStyle(icon).mixBlendMode).toBe('normal');
+      await expect(getComputedStyle(icon.parentElement).mixBlendMode).toBe(
+        'normal',
+      );
+    }
   },
 };
 

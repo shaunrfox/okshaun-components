@@ -1,3 +1,7 @@
+import {
+  DocsContainer,
+  type DocsContainerProps,
+} from '@storybook/addon-docs/blocks';
 import { withThemeByDataAttribute } from '@storybook/addon-themes';
 import type { Preview, ReactRenderer } from '@storybook/react-vite';
 import { IconProvider } from '../src/components/Icon';
@@ -20,21 +24,11 @@ import './story-docs-style.css';
 
 const preview: Preview = {
   decorators: [
-    (Story) => {
-      const pathname =
-        typeof window === 'undefined' ? '/' : window.location.pathname;
-      const basePath = pathname.endsWith('.html')
-        ? pathname.slice(0, pathname.lastIndexOf('/') + 1)
-        : pathname;
-      const normalizedPath = basePath.endsWith('/') ? basePath : `${basePath}/`;
-      const spritePath = `${normalizedPath}sprite.svg`;
-
-      return (
-        <IconProvider spritePath={spritePath}>
-          <Story />
-        </IconProvider>
-      );
-    },
+    (Story) => (
+      <IconProvider spritePath="./sprite.svg">
+        <Story />
+      </IconProvider>
+    ),
     withThemeByDataAttribute<ReactRenderer>({
       themes: {
         light: 'light',
@@ -83,6 +77,12 @@ const preview: Preview = {
       },
     },
     docs: {
+      // Standalone MDX content renders outside story decorators.
+      container: (props: DocsContainerProps) => (
+        <IconProvider spritePath="./sprite.svg">
+          <DocsContainer {...props} />
+        </IconProvider>
+      ),
       page: DocTemplate,
       toc: {
         headingSelector: 'h2, h3, h4',

@@ -83,7 +83,18 @@ const buttonBaseStyles = {
     transitionTimingFunction: 'default',
     flex: '0 0 var(--slot-size)',
     px: 'var(--slot-px)',
+    // Icon has its own decorative fill. Let it follow the slot's variant and
+    // interaction state, while explicit fill utilities still take precedence.
+    '& > [data-ds-component="Icon"]': { fill: 'inherit' },
   },
+};
+
+// A surface can keep a dark primary button inside a dark theme. Blending
+// based on the page theme would multiply the icon into that background.
+const inverseSlot = {
+  fill: 'icon.decorative.inverse',
+  [groupHoverEnabled]: { fill: 'text.inverse' },
+  [groupActiveEnabled]: { fill: 'text.inverse' },
 };
 
 // Variants only hold color-related styles
@@ -124,15 +135,7 @@ const buttonVariants = {
       mainContent: {
         color: 'text.inverse',
       },
-      slot: {
-        fill: 'icon.decorative.inverse',
-        mixBlendMode: { base: 'screen', _dark: 'multiply' },
-        [groupHoverEnabled]: { fill: 'icon.decorative.inverse.hovered' },
-        [groupActiveEnabled]: { fill: 'icon.decorative.inverse.hovered' },
-        _groupDisabled: {
-          fill: 'icon.decorative.inverse',
-        },
-      },
+      slot: inverseSlot,
     },
     hollow: {
       container: {
@@ -243,15 +246,7 @@ const buttonVariants = {
       mainContent: {
         color: 'text.inverse',
       },
-      slot: {
-        fill: 'icon.decorative.inverse',
-        mixBlendMode: { base: 'screen', _dark: 'multiply' },
-        [groupHoverEnabled]: { fill: 'icon.decorative.inverse.hovered' },
-        [groupActiveEnabled]: { fill: 'icon.decorative.inverse.hovered' },
-        _groupDisabled: {
-          fill: 'icon.decorative.inverse',
-        },
-      },
+      slot: inverseSlot,
     },
   },
 };
